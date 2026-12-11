@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>KG — His Very First School | The Schooling Era</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --champagne: #e8d2b5;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+      --muted: #927b58;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255, 255, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213, 184, 145, .24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125, 91, 56, .018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255, 250, 241, .84);
+      box-shadow: 0 20px 60px rgba(73, 55, 47, .12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183, 148, 98, .45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(28px, 4vw, 46px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183, 148, 98, .55);
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .16em;
+      line-height: 1.5;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter-title {
+      text-align: right;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .72fr);
+      align-items: end;
+      gap: clamp(24px, 5vw, 72px);
+      margin-bottom: clamp(32px, 5vw, 58px);
+    }
+
+    .chapter-heading {
+      margin: 0;
+      color: var(--burgundy);
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+    }
+
+    .subtopic-heading {
+      margin: 0;
+      padding: 0 0 8px clamp(18px, 2.5vw, 34px);
+      border-left: 1px solid var(--gold);
+      color: var(--espresso);
+      font-size: clamp(1.35rem, 2.35vw, 2rem);
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .chapter-heading span {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin-top: 21px;
+      background: var(--gold);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+      align-items: start;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    .story {
+      min-width: 0;
+      font-size: clamp(1rem, 1.22vw, 1.12rem);
+      line-height: 1.82;
+    }
+
+    .story p {
+      margin: 0 0 1.08em;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story .opening {
+      color: var(--burgundy);
+      font-size: 1.08em;
+    }
+
+    .story .closing {
+      margin-top: 1.4em;
+      padding: .3em 0 .3em 1.1em;
+      border-left: 1px solid var(--gold);
+      color: var(--burgundy);
+      font-size: 1.12em;
+      font-style: italic;
+    }
+
+    .school-visuals {
+      display: grid;
+      gap: clamp(24px, 3vw, 38px);
+      padding-top: 8px;
+    }
+
+    .school-photo {
+      position: relative;
+      margin: 0;
+      padding: 11px;
+      border: 1px solid rgba(183, 148, 98, .82);
+      background: var(--ivory);
+      box-shadow: 0 16px 38px rgba(73, 55, 47, .14);
+      transform: rotate(1deg);
+    }
+
+    .school-photo::before {
+      position: absolute;
+      z-index: 1;
+      inset: 7px;
+      border: 1px solid rgba(183, 148, 98, .32);
+      content: "";
+      pointer-events: none;
+    }
+
+    .school-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin: 0;
+      padding: 11px 3px 1px;
+      color: #806b4e;
+      font-size: .76rem;
+      font-style: italic;
+      letter-spacing: .025em;
+      line-height: 1.5;
+    }
+
+    .school-emblem {
+      display: grid;
+      width: min(44%, 190px);
+      justify-items: center;
+      justify-self: end;
+      margin: -12px 12px 0 0;
+      padding: 12px;
+      border: 1px solid rgba(183, 148, 98, .72);
+      background: rgba(255, 250, 241, .94);
+      box-shadow: 0 10px 24px rgba(73, 55, 47, .12);
+      transform: rotate(-3deg);
+    }
+
+    .school-emblem img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(42px, 7vw, 82px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183, 148, 98, .5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .navigation-start {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible {
+      color: #a06b58;
+    }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: var(--muted) !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: right center;
+    }
+
+    .turning-forward {
+      animation: page-turn-forward 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes page-turn-back {
+      to {
+        transform: rotateY(105deg);
+      }
+    }
+
+    @keyframes page-turn-forward {
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .intro {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 22px;
+      }
+
+      .subtopic-heading {
+        margin-left: 4px;
+      }
+
+      .story-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+      }
+
+      .school-visuals {
+        width: min(100%, 580px);
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .page {
+        min-height: calc(100vh - 20px);
+        padding: 32px 22px;
+      }
+
+      .page::before {
+        inset: 6px;
+      }
+
+      .running-header {
+        align-items: flex-start;
+        font-size: .58rem;
+        letter-spacing: .11em;
+      }
+
+      .running-header .chapter-title {
+        max-width: 200px;
+      }
+
+      .intro {
+        margin-bottom: 34px;
+      }
+
+      .chapter-heading {
+        font-size: clamp(2.5rem, 12vw, 3.5rem);
+      }
+
+      .subtopic-heading {
+        font-size: 1.35rem;
+      }
+
+      .story {
+        font-size: 1rem;
+        line-height: 1.76;
+      }
+
+      .school-photo {
+        padding: 8px;
+      }
+
+      .school-emblem {
+        width: min(48%, 160px);
+      }
+
+      .page-footer {
+        gap: 10px;
+        margin-top: 44px;
+      }
+
+      .navigation-start {
+        gap: 8px;
+      }
+
+      .page-navigation {
+        font-size: .58rem;
+        letter-spacing: .09em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back,
+      .turning-forward {
+        animation-duration: 1ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="schooling-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">Chapter 02</span>
+      <span class="chapter-title">The Schooling Era</span>
+    </header>
+
+    <header class="intro">
+      <h1 class="chapter-heading">
+        The Schooling Era
+        <span aria-hidden="true"></span>
+      </h1>
+      <h2 class="subtopic-heading" id="subtopic-heading">KG — His Very First School</h2>
+    </header>
+
+    <article class="story-layout" aria-labelledby="subtopic-heading">
+      <div class="story">
+        <p class="opening">He attended kindergarten in Chilga, his very first school. 💫</p>
+        <p>Azareas was already one of those extraordinary students from the very beginning. You may wonder why we're saying this. 🤔 Well, we'd like to let you know that he was a student who was curious to know what would happen if we subtracted 5 from 2 — and indeed, he learned to calculate with negative numbers while he was still in KG!.....and He also used to memorise long poems and present them to his friends and the school community. (Potential stage performer and social science student 😁) 🧨 Interesting, right?</p>
+        <p>Yeah, most of us probably remember our KG days as a time of playing, eating, and trying hard to memorise which letter makes which sound — and learning to calculate 1 + 2. If you were particularly clever (as this editorial officer 😁), you'd get it right, and that was probably enough! 😁</p>
+        <p>But little Azareas was quite different. He was an active, playful, and curious student. His abilities were so remarkable that his teachers would often wonder how a little boy could do so much and proudly show him off to their fellow teachers.</p>
+        <p>And so, this was the beginning of his schooling journey — right there in his very first school. 💫</p>
+        <p class="closing">"የሚወጣ እንጀራ ከምጣዱ....."<br>A nice launch!</p>
+      </div>
+
+      <aside class="school-visuals" aria-label="Kindergarten visual references">
+        <figure class="school-photo">
+          <img src="./rav/azzy2.jpg" alt="A school courtyard with classroom buildings and play equipment">
+          <figcaption class="photo-caption">Kindergarten compound</figcaption>
+        </figure>
+        <div class="school-emblem">
+          <img src="./rav/azzy3.jpg" alt="Kindergarten emblem with a tree and ABC blocks">
+        </div>
+      </aside>
+    </article>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <span class="navigation-start">
+          <a class="previous-page" href="./chapter-one-video.html">← Previous</a>
+          <a class="contents" href="./contents.html">Contents</a>
+        </span>
+        <span class="page-number" aria-label="Page 13">13</span>
+        <a class="next next-page" href="./chapter-two-revisit.html">Next →</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const schoolingPage = document.getElementById("schooling-page");
+    const backwardLinks = document.querySelectorAll(".previous-page, .contents");
+    const forwardLinks = document.querySelectorAll(".next-page");
+
+    function turnPage(links, animationClass) {
+      links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          event.preventDefault();
+          const destination = link.href;
+          schoolingPage.classList.add(animationClass);
+          window.setTimeout(() => {
+            window.location.href = destination;
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+        });
+      });
+    }
+
+    turnPage(backwardLinks, "turning-back");
+    turnPage(forwardLinks, "turning-forward");
+  </script>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>Where Did It All Begin — Chapter 01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --champagne: #e8d2b5;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255, 255, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213, 184, 145, .24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125, 91, 56, .018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255, 250, 241, .84);
+      box-shadow: 0 20px 60px rgba(73, 55, 47, .12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183, 148, 98, .45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(24px, 4vw, 42px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183, 148, 98, .55);
+      color: #947951;
+      font-size: .65rem;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .topic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+      align-items: start;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    .story-column {
+      min-width: 0;
+    }
+
+    .topic-heading {
+      max-width: 820px;
+      margin: 0 0 clamp(24px, 3.5vw, 38px);
+      color: var(--burgundy);
+      font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+
+    .topic-heading .thought {
+      display: inline-block;
+      font-family: "Segoe Script", "Brush Script MT", cursive;
+      font-size: .72em;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+
+    .heading-rule {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin: 21px 0 0;
+      background: var(--gold);
+    }
+
+    .story {
+      font-size: clamp(1rem, 1.22vw, 1.12rem);
+      line-height: 1.78;
+    }
+
+    .story-kicker {
+      margin: 0 0 15px;
+      color: #947951;
+      font-size: .76rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 1.08em;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .amharic {
+      color: var(--burgundy);
+      font-weight: 700;
+      letter-spacing: .015em;
+      white-space: nowrap;
+    }
+
+    .photo-column {
+      position: sticky;
+      top: clamp(18px, 3vw, 40px);
+      margin-top: clamp(36px, 6vw, 78px);
+    }
+
+    .portrait-frame {
+      position: relative;
+      padding: clamp(9px, 1.2vw, 14px);
+      border: 1px solid rgba(183, 148, 98, .82);
+      background: var(--ivory);
+      box-shadow: 0 14px 36px rgba(73, 55, 47, .13);
+    }
+
+    .portrait-frame::before,
+    .portrait-frame::after {
+      position: absolute;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .portrait-frame::before {
+      top: -7px;
+      left: -7px;
+      border-top: 1px solid var(--burgundy);
+      border-left: 1px solid var(--burgundy);
+    }
+
+    .portrait-frame::after {
+      right: -7px;
+      bottom: -7px;
+      border-right: 1px solid var(--burgundy);
+      border-bottom: 1px solid var(--burgundy);
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(38px, 6vw, 76px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183, 148, 98, .5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: #927b58;
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .page-navigation .contents {
+      justify-self: start;
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+      color: rgba(112, 47, 67, .42);
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible {
+      color: #a06b58;
+    }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: #927b58;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: right center;
+    }
+
+    @keyframes page-turn-back {
+      to {
+        transform: rotateY(105deg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topic-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .photo-column {
+        position: static;
+        width: min(100%, 520px);
+        margin: 8px auto 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .page {
+        min-height: calc(100vh - 20px);
+        padding: 32px 22px;
+      }
+
+      .page::before {
+        inset: 6px;
+      }
+
+      .running-header {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .running-header .chapter-title {
+        max-width: 210px;
+        text-align: right;
+      }
+
+      .topic-heading {
+        font-size: clamp(2.05rem, 12vw, 3rem);
+      }
+
+      .story {
+        line-height: 1.75;
+      }
+
+      .page-footer {
+        gap: 10px;
+        margin-top: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back {
+        animation-duration: 1ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="topic-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">CHAPTER 01</span>
+      <span class="chapter-title">BEFORE THE MAN, THERE WAS A LITTLE BOY...</span>
+    </header>
+
+    <div class="topic-layout">
+      <article class="story-column" aria-labelledby="topic-title">
+        <h1 class="topic-heading" id="topic-title">
+          Where did it all begin<span class="thought">...🤔💙</span>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </h1>
+
+        <div class="story">
+          <p class="story-kicker">Came to This World...</p>
+          <p>This is the little boy before today's man. Isn't he cute!? Absolutely cute <span class="amharic">እንጂ!</span> 🥰</p>
+          <p>We call this the foundation, where everything starts. 💙</p>
+          <p>The boy came into this world on Tahisas 3, 1999 E.C., in a place called Chilga, specifically Aykel. This little boy was named <span class="amharic">አዛርያስ</span> by his father, <span class="amharic">አቶ ፋሲል አብዩ</span> (<span class="amharic">ባባዬ</span> ❤️, as his children call him), meaning <span class="amharic">“እግዚአብሔር ረድቷል!”</span> — “God has helped!” 🙏</p>
+          <p>Azareas was the first to join the family, <span class="amharic">የበኩር ልጅ!</span> You can imagine how happy that moment must have been for the family. 💞 You can imagine how proud his father must have been to have a baby boy and name him Azareas, expressing that the Lord had answered what this family had been wishing and waiting for. 🙏</p>
+          <p>This is how it begins — a sweet beginning! 🖤</p>
+        </div>
+      </article>
+
+      <aside class="photo-column" aria-label="Photograph">
+        <figure class="portrait-frame" style="margin: 0;">
+          <img src="./rav/eden.jpg" alt="A childhood portrait of Azareas">
+        </figure>
+      </aside>
+    </div>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <a class="contents" href="./contents.html">CONTENTS</a>
+        <span class="page-number" aria-label="Page 3">03</span>
+        <a class="next" href="./chapter-one-topic-two.html">NEXT →</a>
+      </nav>
+    </footer>
+  </main>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <title>MR. AZAREAS — TWENTY &amp; BECOMING</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #090807;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #090807;
+      perspective: 1800px;
+    }
+
+    main {
+      width: min(100%, 1024px);
+      margin: 0 auto;
+    }
+
+    .cover-page {
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cover-navigation {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(18px, 3vw, 32px);
+      color: #c6a16c;
+      font: 10px/1.4 Georgia, "Times New Roman", serif;
+      letter-spacing: .12em;
+    }
+
+    .page-number {
+      color: rgba(198, 161, 108, .7);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .open-edition {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: #c6a16c;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .open-edition:hover,
+    .open-edition:focus-visible {
+      color: #f0d7b2;
+    }
+
+    .open-edition:focus-visible {
+      outline: 1px solid #c6a16c;
+      outline-offset: 3px;
+    }
+
+    .is-turning {
+      animation: cover-turn 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+    }
+
+    @keyframes cover-turn {
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .open-edition {
+        transition: none;
+      }
+
+      .is-turning {
+        animation-duration: 1ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cover-page">
+    <img
+      src="./rav/azzy.png.png"
+      alt="THE SPECIAL BIRTHDAY EDITION. MR. AZAREAS — TWENTY &amp; BECOMING. VOL. 1 | NO. 20. TAHISAS 3, 1999 E.C. Past Memories: From a little boy with big eyes and bigger dreams... Present Purpose: A kind heart, a sharp mind, a determined soul... Future Greatness: Bigger dreams, greater achievements, and a legacy that will shine for years to come. A small archival childhood portrait sits beside the dominant adult portrait."
+    >
+    <nav class="cover-navigation" aria-label="Magazine navigation">
+      <span class="page-number" aria-label="Page 1 of 12">01 / 12</span>
+      <a class="open-edition" id="open-edition" href="./opening-letter.html">OPEN THE EDITION →</a>
+    </nav>
+  </main>
+  <script>
+    const coverPage = document.querySelector(".cover-page");
+    const openEditionLink = document.getElementById("open-edition");
+
+    openEditionLink.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      event.preventDefault();
+      const destination = openEditionLink.href;
+      coverPage.classList.add("is-turning");
+      window.setTimeout(() => {
+        window.location.href = destination;
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+    });
+  </script>
+</body>
+</html>

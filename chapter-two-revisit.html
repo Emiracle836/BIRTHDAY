@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>A Time He Could Revisit 🤗 — The Schooling Era</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+      --muted: #927b58;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255, 255, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213, 184, 145, .24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125, 91, 56, .018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255, 250, 241, .84);
+      box-shadow: 0 20px 60px rgba(73, 55, 47, .12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183, 148, 98, .45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(27px, 4vw, 44px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183, 148, 98, .55);
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .running-header .chapter-title {
+      text-align: right;
+    }
+
+    .topic-heading {
+      max-width: 1100px;
+      margin: 0 0 clamp(27px, 4vw, 44px);
+      color: var(--burgundy);
+      font-size: clamp(2.35rem, 5vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+    }
+
+    .title-emoji {
+      display: inline-block;
+      font-size: .72em;
+      white-space: nowrap;
+      vertical-align: .08em;
+    }
+
+    .heading-rule {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin-top: 20px;
+      background: var(--gold);
+    }
+
+    .memory-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(220px, 1.2fr);
+      align-items: start;
+      gap: clamp(20px, 3vw, 42px);
+    }
+
+    .story {
+      min-width: 0;
+      font-size: clamp(1.02rem, 1.22vw, 1.15rem);
+      line-height: 1.82;
+    }
+
+    .story p {
+      margin: 0 0 1.05em;
+    }
+
+    .story .opening {
+      color: var(--burgundy);
+      font-size: 1.12em;
+    }
+
+    .story .answer,
+    .story .amharic {
+      color: var(--burgundy);
+      font-size: 1.1em;
+      font-style: italic;
+    }
+
+    .story .amharic {
+      margin: .25em 0 1.2em;
+      padding: .3em 0 .3em 1.1em;
+      border-left: 1px solid var(--gold);
+    }
+
+    .story .pause {
+      margin: 1.2em 0 .15em;
+      color: var(--muted);
+      font-size: 1.3em;
+      font-style: italic;
+    }
+
+    .story .turning-point {
+      margin: 0 0 1.1em;
+      color: var(--burgundy);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .story-ending {
+      margin-top: clamp(42px, 7vw, 88px);
+      padding: clamp(20px, 3.4vw, 38px) 0 0 clamp(18px, 3vw, 32px);
+      border-top: 1px solid rgba(183, 148, 98, .65);
+      border-left: 1px solid rgba(183, 148, 98, .65);
+    }
+
+    .story-ending p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: clamp(1.08rem, 1.4vw, 1.27rem);
+      font-style: italic;
+      line-height: 1.9;
+    }
+
+    .memory-column {
+      min-width: 0;
+      padding: clamp(15px, 2.2vw, 28px) clamp(6px, 1.5vw, 18px) 0 0;
+    }
+
+    .photo-display {
+      position: relative;
+      margin-bottom: clamp(30px, 4vw, 48px);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(100%, 620px);
+      margin: 0 auto;
+      padding: 12px 12px 13px;
+      border: 1px solid rgba(183, 148, 98, .82);
+      background: var(--ivory);
+      box-shadow: 0 16px 38px rgba(73, 55, 47, .16);
+      transform: rotate(1deg);
+    }
+
+    .photo-frame::before {
+      position: absolute;
+      z-index: 1;
+      inset: 7px;
+      border: 1px solid rgba(183, 148, 98, .32);
+      content: "";
+      pointer-events: none;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .clock-keepsake {
+      position: absolute;
+      z-index: 2;
+      top: -4px;
+      right: -7px;
+      width: clamp(92px, 11vw, 142px);
+      filter: drop-shadow(0 5px 8px rgba(73, 55, 47, .18));
+      transform: rotate(7deg);
+    }
+
+    .certificate-keepsake {
+      position: absolute;
+      z-index: 2;
+      bottom: 7%;
+      left: -9%;
+      width: clamp(96px, 13vw, 160px);
+      height: auto;
+      filter: drop-shadow(0 5px 8px rgba(73, 55, 47, .16));
+      transform: rotate(-8deg);
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(46px, 7vw, 88px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183, 148, 98, .5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .navigation-start {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+      color: var(--burgundy);
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible {
+      color: #a06b58;
+    }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: var(--muted) !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: right center;
+    }
+
+    .turning-forward {
+      animation: page-turn-forward 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes page-turn-back {
+      to {
+        transform: rotateY(105deg);
+      }
+    }
+
+    @keyframes page-turn-forward {
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .memory-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+      }
+
+      .story {
+        max-width: 780px;
+      }
+
+      .memory-column {
+        width: min(100%, 660px);
+        margin: 0 auto;
+      }
+
+      .photo-frame {
+        width: min(100%, 620px);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .page {
+        min-height: calc(100vh - 20px);
+        padding: 32px 22px;
+      }
+
+      .page::before {
+        inset: 6px;
+      }
+
+      .running-header {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .running-header .chapter-title {
+        max-width: 210px;
+        text-align: right;
+      }
+
+      .topic-heading {
+        font-size: clamp(2.15rem, 10.5vw, 3.4rem);
+      }
+
+      .story {
+        font-size: 1rem;
+        line-height: 1.76;
+      }
+
+      .memory-column {
+        width: min(100%, 460px);
+        padding-right: 4px;
+      }
+
+      .clock-keepsake {
+        top: -14px;
+        right: -7px;
+        width: 90px;
+      }
+
+      .certificate-keepsake {
+        left: -5%;
+        width: 104px;
+      }
+
+      .page-footer {
+        gap: 10px;
+        margin-top: 44px;
+      }
+
+      .navigation-start {
+        gap: 8px;
+      }
+
+      .page-navigation {
+        font-size: .58rem;
+        letter-spacing: .09em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back,
+      .turning-forward {
+        animation-duration: 1ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="revisit-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">CHAPTER 02</span>
+      <span class="chapter-title">THE SCHOOLING ERA</span>
+    </header>
+
+    <h1 class="topic-heading" id="topic-title">
+      A Time He Could Revisit <span class="title-emoji">🤗</span>
+      <span class="heading-rule" aria-hidden="true"></span>
+    </h1>
+
+    <article class="memory-layout" aria-labelledby="topic-title">
+      <div class="story">
+        <p class="opening">There's one KG story we have to share here.🍁</p>
+        <p>Some day, when Azareas was asked which moment in his life he would revisit if he had the chance, this was his answer:</p>
+        <p class="answer">"I would revisit my KG 2 graduation!"😳💫</p>
+        <p>Yeah, his sweet first graduation🧑‍🎓....and no, it wasn't because of the cake, cookies, or the Jolly Juice😭😄..... Here's why.</p>
+        <p>As we mentioned earlier, Azareas was already known for his poem presentations back in KG✨...A few days before his graduation, he and his teacher had discussed having him present a poem during the graduation program🧡...So, this little man was incredibly excited to perform his poem, which he had memorised from books, on one of his happiest days.💙</p>
+        <p>And then came the saying:</p>
+        <p class="amharic">የማይደርስ የለም ደረሰ! 🥳</p>
+        <p>Unfortunately, that year, there was a serious rabies outbreak, and that particular morning, their mother told the boys that they had to go and get vaccinated before attending the school program.🤝</p>
+        <p>Even though the boys told her they might be late, she assured them that they would be back soon and that there was enough time. She also explained that getting the vaccine was necessary💯</p>
+        <p>So, the little boys followed their mother to get vaccinated. But when they arrived, there were so many people waiting that their turn took much longer than expected.</p>
+      </div>
+
+      <div class="memory-column">
+        <div class="photo-display">
+          <figure class="photo-frame">
+            <img src="./rav/azzy5.jpg" alt="A childhood memory collage showing the boys, their mother, and a graduation moment with flowers">
+          </figure>
+
+          <svg class="clock-keepsake" viewBox="0 0 160 160" aria-hidden="true">
+            <defs>
+              <radialGradient id="clock-face" cx=".35" cy=".28" r=".8">
+                <stop offset="0" stop-color="#fffaf1"/>
+                <stop offset="1" stop-color="#e8d2b5"/>
+              </radialGradient>
+            </defs>
+            <circle cx="80" cy="80" r="73" fill="#702f43" opacity=".94"/>
+            <circle cx="80" cy="80" r="65" fill="url(#clock-face)" stroke="#b79462" stroke-width="2"/>
+            <circle cx="80" cy="80" r="57" fill="none" stroke="#b79462" stroke-width="1" stroke-dasharray="1 4"/>
+            <g stroke="#806b4e" stroke-width="2" stroke-linecap="round">
+              <path d="M80 27v7M80 126v7M27 80h7M126 80h7"/>
+              <path d="M53.5 34.6l3.5 6M103 119.4l3.5 6M34.6 53.5l6 3.5M119.4 103l6 3.5"/>
+              <path d="M106.5 34.6l-3.5 6M57 119.4l-3.5 6M125.4 53.5l-6 3.5M40.6 103l-6 3.5"/>
+            </g>
+            <path d="M80 80 61 57M80 80l25 9" fill="none" stroke="#702f43" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="4" fill="#b79462"/>
+            <path d="M80 9v8M151 80h-8M80 151v-8M9 80h8" stroke="#e8d2b5" stroke-width="2"/>
+          </svg>
+
+          <svg class="certificate-keepsake" viewBox="0 0 180 130" aria-hidden="true">
+            <path d="M11 13Q89 4 169 13L163 111Q91 121 17 111Z" fill="#ead7b8" stroke="#a9895d" stroke-width="2"/>
+            <path d="M20 22Q91 14 159 22L154 102Q89 111 25 102Z" fill="#f8edda" stroke="#c0a276" stroke-width="1.2"/>
+            <path d="M39 39h102M47 48h86M53 57h74" stroke="#b79462" stroke-width="1.3" opacity=".68"/>
+            <circle cx="91" cy="79" r="17" fill="none" stroke="#a9895d" stroke-width="1.5"/>
+            <path d="M91 62v34M74 79h34M79 67l24 24M103 67 79 91" stroke="#a9895d" stroke-width="1" opacity=".75"/>
+            <path d="M87 95 81 116l10-6 8 7-3-22" fill="#702f43" stroke="#5d2638" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="story story-continuation">
+          <p>As the hours passed, their mother became  worried about   it too 😢 that they might miss the program. Eventually, they got their vaccines and rushed straight to the graduation.</p>
+          <p class="pause">But...</p>
+          <p class="turning-point">It was already over😭</p>
+          <p>The teachers had finished the program and were wrapping up its final activities when they arrived. His teacher came up to Azareas, asked why he was late, and sadly informed him that the program was already over.</p>
+          <p>Oh, sad እንጂ! 😭 Little Azareas' long awaited moment to present his poem had slipped away!</p>
+          <p>Afterwards, his mother made sure to take a photograph with him, giving him flowers to mark the occasion🥰</p>
+          <p>But of course, that didn't quite make up for it. The little boy had spent days and nights excitedly looking forward to presenting his poem, and that opportunity was missed.🤕</p>
+          <div class="story-ending">
+            <p>And perhaps that's why, if given the chance to revisit one moment from his life, he would choose his KG 2 graduation  not simply to attend it again, but to finally do what he had been so excited to do: stand there and present his poem.💙</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <span class="navigation-start">
+          <a class="previous-page" href="./chapter-two-kg.html">← PREVIOUS</a>
+          <a class="contents" href="./contents.html">CONTENTS</a>
+        </span>
+        <span class="page-number" aria-label="Page 14">14</span>
+        <a class="next next-page" href="./chapter-two-elementary.html">NEXT →</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const revisitPage = document.getElementById("revisit-page");
+    const backwardLinks = document.querySelectorAll(".previous-page, .contents");
+    const forwardLinks = document.querySelectorAll(".next-page");
+
+    function turnPage(links, animationClass) {
+      links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          event.preventDefault();
+          const destination = link.href;
+          revisitPage.classList.add(animationClass);
+          window.setTimeout(() => {
+            window.location.href = destination;
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+        });
+      });
+    }
+
+    turnPage(backwardLinks, "turning-back");
+    turnPage(forwardLinks, "turning-forward");
+  </script>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>

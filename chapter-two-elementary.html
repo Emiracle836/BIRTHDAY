@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>Elementary School — From Chilga to Gondar | The Schooling Era</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --champagne: #e8d2b5;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+      --muted: #927b58;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255, 255, 255, .86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213, 184, 145, .24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125, 91, 56, .018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255, 250, 241, .84);
+      box-shadow: 0 20px 60px rgba(73, 55, 47, .12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183, 148, 98, .45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(30px, 4.5vw, 52px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183, 148, 98, .55);
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .16em;
+      line-height: 1.5;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter-title {
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 26px;
+      margin-bottom: clamp(28px, 4.5vw, 52px);
+    }
+
+    .topic-heading {
+      max-width: 900px;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: clamp(2.4rem, 5.2vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .heading-rule {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin-top: 21px;
+      background: var(--gold);
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: auto minmax(34px, 76px) auto;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 7px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .16em;
+      white-space: nowrap;
+    }
+
+    .journey-stop {
+      color: var(--burgundy);
+    }
+
+    .journey-line {
+      position: relative;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .journey-line::after {
+      position: absolute;
+      top: -3px;
+      right: 0;
+      width: 6px;
+      height: 6px;
+      border-top: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: clamp(30px, 4vw, 60px);
+    }
+
+    .story {
+      min-width: 0;
+      font-size: clamp(1rem, 1.22vw, 1.13rem);
+      line-height: 1.82;
+    }
+
+    .story p {
+      margin: 0 0 1.08em;
+    }
+
+    .story .opening {
+      color: var(--burgundy);
+      font-size: 1.1em;
+    }
+
+    .place-heading {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: clamp(32px, 4vw, 48px) 0 15px;
+      color: var(--burgundy);
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .place-heading::after {
+      width: 44px;
+      height: 1px;
+      background: rgba(183, 148, 98, .75);
+      content: "";
+    }
+
+    .story-ending {
+      margin-top: 1.5em;
+      padding: .5em 0 .5em 1.1em;
+      border-left: 1px solid var(--gold);
+      color: var(--burgundy);
+      font-size: 1.08em;
+      font-style: italic;
+    }
+
+    .memory-column {
+      min-width: 0;
+      padding-top: 6px;
+    }
+
+    .photo-arrangement {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+      align-items: start;
+      gap: clamp(10px, 2vw, 20px);
+    }
+
+    .uniform-note,
+    .school-moment {
+      position: relative;
+      margin: 0;
+      padding: 9px;
+      border: 1px solid rgba(183, 148, 98, .82);
+      background: var(--ivory);
+      box-shadow: 0 16px 38px rgba(73, 55, 47, .14);
+    }
+
+    .uniform-note {
+      transform: rotate(1deg);
+    }
+
+    .school-moment {
+      margin-top: 28px;
+      transform: rotate(-2deg);
+    }
+
+    .uniform-note::before,
+    .school-moment::before {
+      position: absolute;
+      z-index: 1;
+      inset: 7px;
+      border: 1px solid rgba(183, 148, 98, .32);
+      content: "";
+      pointer-events: none;
+    }
+
+    .uniform-note img,
+    .school-moment img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #f8f5ef;
+    }
+
+    .photo-caption {
+      margin: 0;
+      padding: 13px 4px 2px;
+      color: #806b4e;
+      font-size: .78rem;
+      font-style: italic;
+      letter-spacing: .025em;
+      line-height: 1.55;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(46px, 7vw, 88px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183, 148, 98, .5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .navigation-start {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible {
+      color: #a06b58;
+    }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: var(--muted) !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: right center;
+    }
+
+    .turning-forward {
+      animation: page-turn-forward 850ms cubic-bezier(.55, .08, .55, .95) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes page-turn-back {
+      to {
+        transform: rotateY(105deg);
+      }
+    }
+
+    @keyframes page-turn-forward {
+      to {
+        transform: rotateY(-105deg);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+      }
+
+      .journey {
+        justify-self: start;
+      }
+
+      .story-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+      }
+
+      .memory-column {
+        order: -1;
+        width: min(100%, 620px);
+        margin: 0 auto;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1040px) {
+      .story-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+      }
+
+      .memory-column {
+        width: auto;
+        margin: 0;
+      }
+
+      .photo-arrangement {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .school-moment {
+        width: min(84%, 300px);
+        justify-self: end;
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px;
+      }
+
+      .page {
+        min-height: calc(100vh - 20px);
+        padding: 32px 22px;
+      }
+
+      .page::before {
+        inset: 6px;
+      }
+
+      .running-header {
+        align-items: flex-start;
+        font-size: .58rem;
+        letter-spacing: .11em;
+      }
+
+      .running-header .chapter-title {
+        max-width: 200px;
+      }
+
+      .topic-heading {
+        font-size: clamp(2.25rem, 11vw, 3.6rem);
+      }
+
+      .story {
+        font-size: 1rem;
+        line-height: 1.76;
+      }
+
+      .uniform-note,
+      .school-moment {
+        padding: 8px;
+      }
+
+      .photo-arrangement {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .school-moment {
+        width: min(84%, 300px);
+        justify-self: end;
+        margin-top: 0;
+      }
+
+      .page-footer {
+        gap: 10px;
+        margin-top: 44px;
+      }
+
+      .navigation-start {
+        gap: 8px;
+      }
+
+      .page-navigation {
+        font-size: .58rem;
+        letter-spacing: .09em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back,
+      .turning-forward {
+        animation-duration: 1ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="elementary-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">Chapter 02</span>
+      <span class="chapter-title">The Schooling Era</span>
+    </header>
+
+    <header class="masthead">
+      <h1 class="topic-heading" id="topic-heading">
+        Elementary School — From Chilga to Gondar
+        <span class="heading-rule" aria-hidden="true"></span>
+      </h1>
+      <div class="journey" aria-label="From Chilga to Gondar">
+        <span class="journey-stop">CHILGA</span>
+        <span class="journey-line" aria-hidden="true"></span>
+        <span class="journey-stop">GONDAR</span>
+      </div>
+    </header>
+
+    <article class="story-layout" aria-labelledby="topic-heading">
+      <div class="story">
+        <p class="opening">After two wonderful years of kindergarten, little Azareas finally joined elementary school! Just as he had been in KG, he was an outstanding student here, too. 💫</p>
+
+        <h2 class="place-heading">The Chilga years</h2>
+        <p>He studied in Chilga until around Grade 4. During those years, he was quite a popular student at school, partly because of his excellent academic performance and partly because he often presented poems on stage. 🤝</p>
+        <p>When we talk so much about his studies and achievements, it may sound as if this young man had no time to play. But actually? He did — he had lots of friends back there, loved playing football, and spent his breaks running around with them and talking about all sorts of things. Isn't it all in one? 😄 It is, enji 🤭.....</p>
+        <p>After spending some of his elementary school years in Chilga, Azareas and his family moved to Gondar. And with that came a new chapter: a new school, a new environment, and new friends to make.</p>
+
+        <h2 class="place-heading">A new chapter in Gondar</h2>
+        <p>He first joined Abune Samuel Elementary School, his second school. But guess what? Within just a few weeks, his name had already started spreading around the school. Seems popularity runs in his blood 😳😁. Teachers often asked him about his grades and academic performance at his previous school. When they heard his answers, they were impressed by his achievements and academic record, which made him known around the school. He made friends there, too, including someone named Dawit.</p>
+        <p>After Abune Samuel, he moved to another elementary school, Maralem 'Kasegn' Elementary School. This time, the environment was a little different. There were already established friend groups, and even classes within the groups. 😄</p>
+        <p>Seeing this new environment, Azareas decided not to join an already established group. Instead, he started spending time with a smaller group of students. Gradually, he found his own circle of friends, and they became part of his days.</p>
+        <p>Here's a fun fact: they even had someone who would collect their lunch boxes after the group had finished eating! 😭😄</p>
+        <p>Among the friends he often mentions, Surafel is the one he remembers as his closest friend there.</p>
+        <p>Most of his adolescence passed at Maralem. Those were the days of talking about girls, playing it cool, having fun, and, of course, playing more and more! 😁</p>
+        <p>And academically? He was still an outstanding student. Many teachers admired him and considered him a great example for other students to follow.</p>
+        <p>Speaking of which, we've even heard from other people about an elementary English teacher who continued mentioning Azareas as one of her greatest students, even after he had moved on to high school and was approaching university.</p>
+        <p>But don't get the wrong impression! This wasn't a young man who spent all his time studying. He was mischievous and active, too — clever enough to make his friends look like the troublemakers while he was actually the one behind it all 😅</p>
+        <p>As he grew older, however, something began to change. He gradually reduced his circle of friends and started spending more time at home, reading random books, poems, and other writings, including his parents' university modules.</p>
+        <p>He began giving books and ideas more of his attention, taking time to read, think, and analyse what he encountered. Eventually, he started putting his own thoughts on paper, writing poems and essays, too. Considering how interesting his journey began back in KG, perhaps this shouldn't be too surprising. But it was still fascinating to see that little curiosity and habit gradually turn into an interest in reading and writing. 💫</p>
+        <p class="story-ending">And then came Grade 8. He scored the best average in his regional examination and prepared to move into high school. 💙<br>The young man's elementary years, betnshu 😇</p>
+      </div>
+
+      <aside class="memory-column" aria-label="Elementary school photographs">
+        <div class="photo-arrangement">
+          <figure class="uniform-note">
+            <img src="./rav/azzar1.jpg" alt="A burgundy V-neck sweater shown as a sample of the Maralem Kassegn Elementary School uniform" loading="eager">
+            <figcaption class="photo-caption">Sample of the Maralem Kassegn Elementary School uniform — the sweater.</figcaption>
+          </figure>
+          <figure class="school-moment">
+            <img src="./rav/AZZAR2.jpg" alt="A group of children in school uniforms gathered together; the original image includes video text and a play icon" loading="lazy">
+            <figcaption class="photo-caption">Abune Samuel School Uniform</figcaption>
+          </figure>
+        </div>
+      </aside>
+    </article>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <span class="navigation-start">
+          <a class="previous-page" href="./chapter-two-revisit.html">← Previous</a>
+          <a class="contents" href="./contents.html">Contents</a>
+        </span>
+        <span class="page-number" aria-label="Page 15">15</span>
+        <a class="next next-page" href="./chapter-two-first-high-school.html">Next →</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const elementaryPage = document.getElementById("elementary-page");
+    const backwardLinks = document.querySelectorAll(".previous-page, .contents");
+    const forwardLinks = document.querySelectorAll(".next-page");
+
+    function turnPage(links, animationClass) {
+      links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+
+          event.preventDefault();
+          const destination = link.href;
+          elementaryPage.classList.add(animationClass);
+          window.setTimeout(() => {
+            window.location.href = destination;
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+        });
+      });
+    }
+
+    turnPage(backwardLinks, "turning-back");
+    turnPage(forwardLinks, "turning-forward");
+  </script>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>

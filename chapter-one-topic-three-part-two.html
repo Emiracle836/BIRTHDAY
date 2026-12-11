@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>His Father (ባባዬ) — Chapter 01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --champagne: #e8d2b5;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255,255,255,.86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213,184,145,.24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125,91,56,.018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255,250,241,.84);
+      box-shadow: 0 20px 60px rgba(73,55,47,.12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183,148,98,.45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(22px, 3.5vw, 38px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183,148,98,.55);
+      color: #947951;
+      font-size: .65rem;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .topic-heading {
+      max-width: 900px;
+      margin: 0 0 clamp(22px, 3vw, 34px);
+      color: var(--burgundy);
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+
+    .heading-rule {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin-top: 18px;
+      background: var(--gold);
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+      align-items: start;
+      gap: clamp(34px, 5vw, 72px);
+    }
+
+    .story {
+      columns: 2;
+      column-gap: clamp(28px, 3.2vw, 42px);
+      column-rule: 1px solid rgba(183,148,98,.22);
+      font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+      line-height: 1.82;
+    }
+
+    .story p { margin: 0 0 1em; }
+    .story p:first-child { margin-top: 0; }
+
+    .story .quote {
+      break-inside: avoid;
+      margin: 1.05em 0;
+      padding: .7em .8em;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      color: var(--burgundy);
+      font-size: 1.06em;
+      font-style: italic;
+      line-height: 1.58;
+      text-align: center;
+    }
+
+    .portrait-composition {
+      position: relative;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(10px, 1.5vw, 18px);
+    }
+
+    .photo-frame {
+      position: relative;
+      margin: 0;
+      padding: clamp(7px, .8vw, 11px);
+      border: 1px solid rgba(183,148,98,.82);
+      background: var(--ivory);
+      box-shadow: 0 14px 36px rgba(73,55,47,.13);
+    }
+
+    .photo-frame::before {
+      position: absolute;
+      z-index: 2;
+      inset: 6px;
+      border: 1px solid rgba(183,148,98,.34);
+      content: "";
+      pointer-events: none;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .portrait {
+      width: 100%;
+      margin: 0;
+      transform: rotate(.6deg);
+    }
+
+    .portrait-caption {
+      margin: 0;
+      padding: 9px 4px 1px;
+      color: #806b4e;
+      font-size: .72rem;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .supporting-grid {
+      display: grid;
+      display: contents;
+    }
+
+    .supporting-grid .photo-frame:first-child {
+      transform: rotate(-1.2deg);
+    }
+
+    .supporting-grid .photo-frame:last-child {
+      transform: rotate(1.1deg);
+    }
+
+    .tradition {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      transform: rotate(-.7deg);
+    }
+
+    .tradition .photo-caption {
+      margin: 0;
+      padding: 9px 6px 3px;
+      color: #806b4e;
+      font-size: .72rem;
+      font-style: italic;
+      letter-spacing: .025em;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .tribute {
+      margin: clamp(22px, 3vw, 34px) 0 0;
+      color: var(--burgundy);
+      font-size: clamp(1.12rem, 1.6vw, 1.38rem);
+      font-style: italic;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(26px, 4vw, 48px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183,148,98,.5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: #927b58;
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .navigation-start {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+      color: rgba(112,47,67,.42);
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible { color: #a06b58; }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: #927b58 !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55,.08,.55,.95) forwards;
+      transform-origin: right center;
+    }
+
+    @keyframes page-turn-back { to { transform: rotateY(105deg); } }
+
+    @media (max-width: 980px) {
+      .profile-layout {
+        grid-template-columns: minmax(0, 1.08fr) minmax(220px, .92fr);
+        gap: clamp(18px, 3vw, 30px);
+      }
+      .story {
+        max-width: 760px;
+        columns: 1;
+        font-size: clamp(.95rem, 1.3vw, 1.1rem);
+        line-height: 1.75;
+      }
+      .portrait-composition {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .portrait { width: 100%; }
+      .tradition { width: 100%; }
+    }
+
+    @media (max-width: 680px) {
+      .profile-layout { grid-template-columns: minmax(0, 1fr); }
+      .story { max-width: 100%; }
+      .portrait-composition {
+        width: min(100%, 520px);
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+      .page { min-height: calc(100vh - 20px); padding: 32px 22px; }
+      .page::before { inset: 6px; }
+      .running-header { align-items: flex-start; gap: 12px; }
+      .running-header .chapter-title { max-width: 210px; text-align: right; }
+      .topic-heading { font-size: clamp(2.35rem, 12vw, 3.4rem); }
+      .story { columns: 1; }
+      .portrait-composition { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .portrait { width: 100%; }
+      .tradition { width: 100%; }
+      .page-footer { gap: 10px; margin-top: 38px; }
+      .navigation-start { gap: 8px; }
+      .page-navigation { font-size: .58rem; letter-spacing: .09em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back { animation-duration: 1ms; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="topic-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">CHAPTER 01</span>
+      <span class="chapter-title">BEFORE THE MAN, THERE WAS A LITTLE BOY...</span>
+    </header>
+
+    <h1 class="topic-heading" id="topic-title">
+      His Father (ባባዬ)
+      <span class="heading-rule" aria-hidden="true"></span>
+    </h1>
+
+    <div class="profile-layout">
+      <article class="story" aria-labelledby="topic-title">
+        <p>His name is አቶ ፋሲል አብዩ.</p>
+        <p>To say just a little about him, from what we've heard and learned about his relationship with Azareas, he is one of the bravest fathers one could know.</p>
+        <p>As Azareas himself once said, "Father ጀግና ሰው ነው!"</p>
+        <p>And this isn't simply because he is his son. It's something that people around him would say, too. A gentle-hearted, God-fearing man, yet, at the same time, a man of strong determination and exceptional courage.</p>
+        <p>He has mostly worked as a government official, going through a lot for his family while striving to maintain his principles and professional integrity.</p>
+        <p>Someone once said:</p>
+        <p class="quote">"አንበሳው የሺ ሰው ግምት! ይወድቃል ብለው ገፉህ ከፍ ብለህ አሳያቸው!"</p>
+        <p>And this is him — someone who can withstand the storm, holding firmly to his principles and standing strong for his family at the same time!</p>
+        <p>Azareas has even written poems for him, including ones that reflect this very strength of his. 🖤</p>
+        <p>And as a father!? Well, he never brought all his struggles home and laid them on his family's shoulders. He has been a loving and responsible father in every way, someone who also makes time to guide and shape his children.</p>
+        <p>Azareas has mentioned that his father had a great influence on who he is today and how he grew up. He has a no bound love for him❤</p>
+        <p>And there's something else worth mentioning: we've hardly ever seen Azareas appear intimidated by anyone around him, except his father — the man he holds in the highest regard.</p>
+        <p>Perhaps Azareas inherited part of his father's unbreakable spirit and firmness in his beliefs, too. 🔒</p>
+        <p>To sum it up, he is a bold and remarkable figure in this man's journey.🖤</p>
+        <p>It is truly our honour to write about him. With great respect, we would like to acknowledge that his presence in Azareas' life is something priceless.</p>
+      </article>
+
+      <aside class="portrait-composition" aria-label="Photographs supplied by the author">
+        <figure class="photo-frame portrait">
+          <img src="./azz10.jpg" alt="A supplied portrait photograph">
+        </figure>
+
+        <div class="supporting-grid">
+          <figure class="photo-frame">
+            <img src="./rav/azz8.jpg" alt="A supplied photograph">
+          </figure>
+          <figure class="photo-frame">
+            <img src="./rav/ed1.jpg" alt="A supplied photograph">
+          </figure>
+          <figure class="photo-frame">
+            <img src="./rav/ed2.jpg" alt="A supplied photograph">
+          </figure>
+        </div>
+
+        <figure class="photo-frame tradition">
+          <img src="./ed3.jpg" alt="A supplied photograph">
+          <figcaption class="photo-caption">A beautiful home tradition</figcaption>
+        </figure>
+      </aside>
+    </div>
+
+    <p class="tribute">Long live, Father! ❤</p>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <span class="navigation-start">
+          <a class="previous-page" href="./chapter-one-topic-three-part-one.html">← PREVIOUS</a>
+          <a class="contents" href="./contents.html">CONTENTS</a>
+        </span>
+        <span class="page-number" aria-label="Page 7">07</span>
+        <a class="next" href="./chapter-one-topic-three-part-three.html">NEXT →</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const topicPage = document.getElementById("topic-page");
+    const backwardLinks = document.querySelectorAll(".previous-page, .contents");
+
+    backwardLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = link.href;
+        topicPage.classList.add("turning-back");
+        window.setTimeout(() => {
+          window.location.href = destination;
+        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+      });
+    });
+  </script>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>

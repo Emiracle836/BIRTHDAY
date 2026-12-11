@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-authenticated="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ecde">
+  <title>Azareas' Earliest Childhood Memory 😊🥰 — Chapter 01</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5ecde;
+      --ivory: #fffaf1;
+      --champagne: #e8d2b5;
+      --gold: #b79462;
+      --burgundy: #702f43;
+      --espresso: #49372f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(14px, 3.5vw, 42px);
+      color: var(--espresso);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(255,255,255,.86), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(213,184,145,.24), transparent 40%),
+        repeating-linear-gradient(3deg, rgba(125,91,56,.018) 0 1px, transparent 1px 5px),
+        linear-gradient(135deg, #f8f0e4, var(--paper) 48%, #eee0cc);
+      font-family: Georgia, "Times New Roman", serif;
+      perspective: 1800px;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1360px);
+      min-height: calc(100vh - clamp(28px, 7vw, 84px));
+      margin: 0 auto;
+      padding: clamp(30px, 4.8vw, 68px);
+      border: 1px solid var(--gold);
+      background: rgba(255,250,241,.84);
+      box-shadow: 0 20px 60px rgba(73,55,47,.12);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .page::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(183,148,98,.45);
+      content: "";
+      pointer-events: none;
+    }
+
+    .running-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(22px, 3.5vw, 38px);
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(183,148,98,.55);
+      color: #947951;
+      font-size: .65rem;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .running-header .chapter {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .topic-heading {
+      max-width: 1050px;
+      margin: 0 0 clamp(26px, 3.5vw, 42px);
+      color: var(--burgundy);
+      font-size: clamp(2.35rem, 5.2vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      text-transform: none;
+    }
+
+    .heading-rule {
+      display: block;
+      width: 82px;
+      height: 1px;
+      margin-top: 18px;
+      background: var(--gold);
+    }
+
+    .memory-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr);
+      align-items: start;
+      gap: clamp(34px, 5vw, 72px);
+    }
+
+    .story {
+      min-width: 0;
+      font-size: clamp(1.02rem, 1.28vw, 1.16rem);
+      line-height: 1.82;
+    }
+
+    .story p {
+      margin: 0 0 1em;
+    }
+
+    .story p:last-child {
+      margin-top: 1.35em;
+      color: var(--burgundy);
+      font-size: 1.08em;
+      font-style: italic;
+    }
+
+    .memory-photo {
+      position: relative;
+      min-width: 0;
+      margin: clamp(8px, 1.5vw, 18px) 7px 0 0;
+      padding: clamp(9px, 1vw, 13px);
+      border: 1px solid rgba(183,148,98,.82);
+      background: var(--ivory);
+      box-shadow: 0 16px 38px rgba(73,55,47,.15);
+      transform: rotate(1.2deg);
+    }
+
+    .memory-photo::before {
+      position: absolute;
+      z-index: 1;
+      inset: 6px;
+      border: 1px solid rgba(183,148,98,.34);
+      content: "";
+      pointer-events: none;
+    }
+
+    .memory-photo::after {
+      position: absolute;
+      top: -10px;
+      left: 22px;
+      width: 68px;
+      height: 20px;
+      background: rgba(183,148,98,.25);
+      content: "";
+      transform: rotate(-7deg);
+    }
+
+    .memory-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .page-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(34px, 5vw, 58px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(183,148,98,.5);
+    }
+
+    .birthday-footer {
+      grid-column: 2;
+      margin: 0;
+      color: var(--burgundy);
+      font-size: .9rem;
+      font-style: italic;
+      letter-spacing: .035em;
+      text-align: center;
+    }
+
+    .page-navigation {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      color: #927b58;
+      font-size: .65rem;
+      letter-spacing: .13em;
+    }
+
+    .page-navigation a,
+    .page-navigation span {
+      display: inline-flex;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      color: var(--burgundy);
+      text-decoration: none;
+    }
+
+    .navigation-start {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .page-navigation .next {
+      justify-self: end;
+      color: rgba(112,47,67,.42);
+    }
+
+    .page-navigation a:hover,
+    .page-navigation a:focus-visible { color: #a06b58; }
+
+    .page-navigation a:focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .page-number {
+      justify-self: center;
+      color: #927b58 !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .turning-back {
+      animation: page-turn-back 850ms cubic-bezier(.55,.08,.55,.95) forwards;
+      transform-origin: right center;
+    }
+
+    .turning-forward {
+      animation: page-turn-forward 850ms cubic-bezier(.55,.08,.55,.95) forwards;
+      transform-origin: left center;
+    }
+
+    @keyframes page-turn-back { to { transform: rotateY(105deg); } }
+    @keyframes page-turn-forward { to { transform: rotateY(-105deg); } }
+
+    @media (max-width: 900px) {
+      .memory-layout {
+        grid-template-columns: minmax(0, 1.08fr) minmax(240px, .92fr);
+        gap: clamp(22px, 3.5vw, 38px);
+      }
+
+      .story {
+        font-size: clamp(.98rem, 1.5vw, 1.1rem);
+        line-height: 1.75;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .memory-layout { grid-template-columns: minmax(0, 1fr); }
+      .memory-photo {
+        width: min(100%, 520px);
+        margin: 10px auto 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+      .page { min-height: calc(100vh - 20px); padding: 32px 22px; }
+      .page::before { inset: 6px; }
+      .running-header { align-items: flex-start; gap: 12px; }
+      .running-header .chapter-title { max-width: 210px; text-align: right; }
+      .topic-heading { font-size: clamp(2.1rem, 10.5vw, 3.1rem); }
+      .page-footer { gap: 10px; margin-top: 38px; }
+      .navigation-start { gap: 8px; }
+      .page-navigation { font-size: .58rem; letter-spacing: .09em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .turning-back,
+      .turning-forward { animation-duration: 1ms; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="topic-page">
+    <header class="running-header" aria-label="Chapter heading">
+      <span class="chapter">CHAPTER 01</span>
+      <span class="chapter-title">BEFORE THE MAN, THERE WAS A LITTLE BOY...</span>
+    </header>
+
+    <h1 class="topic-heading" id="topic-title">
+      Azareas' Earliest Childhood Memory 😊🥰
+      <span class="heading-rule" aria-hidden="true"></span>
+    </h1>
+
+    <div class="memory-layout">
+      <article class="story" aria-labelledby="topic-title">
+        <p>Speaking of Azareas and John's childhood,  we can't leave this funny story out indeed.😄</p>
+        <p>One day, while Azareas and John were playing together as usual, they came across an old battery. Being the curious little boys they were, they started hammering it and somehow discovered a strange, black, flour-like substance inside. 😄</p>
+        <p>And what did their playful little minds suggest next? Well, apparently, it was the perfect opportunity to powder their faces with it! 😅</p>
+        <p>Soon enough, they were looking at each other with their little faces covered in black powder, laughing at the sight of one another😭😄</p>
+        <p>But then, their dad suddenly arrived home. He found the two little boys in this rather unexpected and funny condition😳😄.... He was left wondering how on earth they had managed to do that😅 and, despite the surprise, it was apparently so funny that he couldn't help but smile!😁</p>
+        <p>ከዚያ በኃላ ይቆነጠጡ , አይቆንጠጡ ግን áˆ˜ረጃው አልደረሰንም! 😄🤗</p>
+        <p>Little Azareas and John! 🥰</p>
+      </article>
+
+      <figure class="memory-photo">
+        <img src="./rav/rav5.jpg" alt="Childhood photograph provided for Azareas and John's memory">
+      </figure>
+    </div>
+
+    <footer class="page-footer">
+      <p class="birthday-footer">Happy Birthday, Dear</p>
+      <nav class="page-navigation" aria-label="Magazine navigation">
+        <span class="navigation-start">
+          <a class="previous-page" href="./chapter-one-topic-three-part-four.html">← PREVIOUS</a>
+          <a class="contents" href="./contents.html">CONTENTS</a>
+        </span>
+        <span class="page-number" aria-label="Page 10">10</span>
+        <a class="next next-page" href="./chapter-one-little-ones.html">NEXT →</a>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    const topicPage = document.getElementById("topic-page");
+    const backwardLinks = document.querySelectorAll(".previous-page, .contents");
+    const nextPageLink = document.querySelector(".next-page");
+
+    backwardLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const destination = link.href;
+        topicPage.classList.add("turning-back");
+        window.setTimeout(() => {
+          window.location.href = destination;
+        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+      });
+    });
+
+    nextPageLink.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = nextPageLink.href;
+      topicPage.classList.add("turning-forward");
+      window.setTimeout(() => {
+        window.location.href = destination;
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
+    });
+  </script>
+  <script src="./azareas-navigation.js"></script>
+</body>
+</html>
